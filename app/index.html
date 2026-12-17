@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NeuroSense - Early Cognitive Screening</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f4f7fb; margin: 0; }
+  .box { max-width: 640px; margin: 40px auto; background: white; padding: 28px;
+         border-radius: 14px; box-shadow: 0 4px 18px rgba(0,0,0,.08); }
+  h1 { color: #1d4e89; margin-bottom: 4px; }
+  .sub { color: #666; margin-top: 0; }
+  button { background: #1d4e89; color: white; border: 0; padding: 12px 22px;
+           border-radius: 8px; font-size: 16px; cursor: pointer; }
+  button:hover { background: #163c69; }
+  input { width: 100%; padding: 10px; font-size: 16px; margin: 8px 0 16px;
+          border: 1px solid #ccc; border-radius: 8px; box-sizing: border-box; }
+  #reactionBox { height: 180px; border-radius: 12px; background: #c0392b;
+                 color: white; display: flex; align-items: center;
+                 justify-content: center; font-size: 22px; cursor: pointer;
+                 user-select: none; margin: 16px 0; }
+  .words { font-size: 26px; letter-spacing: 2px; text-align: center;
+           background: #eef4fb; padding: 18px; border-radius: 10px; }
+  .hidden { display: none; }
+  .note { color: #888; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>NeuroSense</h1>
+  <p class="sub">Early detection of Alzheimer's through cognitive and behavioral indicators</p>
+
+  <!-- Step 1: memory -->
+  <div id="step1">
+    <h3>1. Memory check</h3>
+    <p>Look at these words for 10 seconds and try to remember them.</p>
+    <div class="words">apple &nbsp; river &nbsp; chair &nbsp; music &nbsp; garden</div>
+    <p id="timer">10</p>
+    <button id="startMemory" onclick="startMemory()">Start</button>
+    <div id="memoryInput" class="hidden">
+      <p>Now type the words you remember, separated by spaces:</p>
+      <input id="memoryAnswer" placeholder="example: apple chair">
+      <button onclick="checkMemory()">Next</button>
+    </div>
+  </div>
+
+  <!-- Step 2: reaction -->
+  <div id="step2" class="hidden">
+    <h3>2. Reaction check</h3>
+    <p>Wait for the box to turn green, then click it as fast as you can.</p>
+    <div id="reactionBox" onclick="clickReaction()">Click to start</div>
+    <p id="reactionResult"></p>
+  </div>
+
+  <!-- Step 3: orientation -->
+  <div id="step3" class="hidden">
+    <h3>3. Orientation questions</h3>
+    <p>What year is it now?</p>
+    <input id="yearAnswer" type="number" placeholder="2026">
+    <p>What day of the week is today? (example: Sunday)</p>
+    <input id="dayAnswer" placeholder="Sunday">
+    <p>Which city are you in now?</p>
+    <input id="cityAnswer" placeholder="Abha">
+    <button onclick="showResult()">See my result</button>
+  </div>
+
+  <!-- Result -->
+  <div id="result" class="hidden">
+    <h3>Your result</h3>
+    <p id="scoreText" style="font-size:20px"></p>
+    <p id="adviceText"></p>
+    <p class="note">NeuroSense is an early screening and learning tool only.
+    It is not a medical diagnosis. If you are worried about memory,
+    please visit a doctor.</p>
+  </div>
+</div>
+
+<script>
+let memoryScore = 0;
+let reactionMs = null;
+let reactionStart = 0;
+let waiting = false;
+
+function startMemory() {
+  document.getElementById('startMemory').classList.add('hidden');
+  let seconds = 10;
+  const timer = document.getElementById('timer');
+  const interval = setInterval(() => {
+    seconds--;
+    timer.textContent = seconds;
+    if (seconds <= 0) {
+      clearInterval(interval);
+      document.querySelector('.words').textContent = '? ? ? ? ?';
+      timer.textContent = '';
+      document.getElementById('memoryInput').classList.remove('hidden');
+    }
+  }, 1000);
+}
+
+function checkMemory() {
+  const correct = ['apple', 'river', 'chair', 'music', 'garden'];
+  const typed = document.getElementById('memoryAnswer').value.toLowerCase().split(/\s+/);
+  memoryScore = correct.filter(word => typed.includes(word)).length;
+  document.getElementById('step1').classList.add('hidden');
+  document.getElementById('step2').classList.remove('hidden');
+}
+
+function clickReaction() {
+  const box = document.getElementById('reactionBox');
+  if (reactionMs !== null) return;
+
+  if (!waiting) {
+    waiting = true;
+    box.style.background = '#c0392b';
+    box.textContent = 'Wait for green...';
+    setTimeout(() => {
+      box.style.background = '#27ae60';
+      box.textContent = 'Click now!';
+      reactionStart = Date.now();
+    }, 1500 + Math.random() * 2500);
+    return;
+  }
+
+  if (reactionStart === 0) {
+    box.textContent = 'Too early. Click to try again.';
+    waiting = false;
+    return;
+  }
+
+  reactionMs = Date.now() - reactionStart;
+  box.textContent = reactionMs + ' ms';
+  document.getElementById('reactionResult').textContent =
+    'Your reaction time: ' + reactionMs + ' ms';
+  setTimeout(() => {
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+  }, 1200);
+}
+
+function showResult() {
+  let points = 0;
+
+  // memory: up to 40 points
+  points += memoryScore * 8;
+
+  // reaction: up to 30 points
+  if (reactionMs !== null) {
+    if (reactionMs < 350) points += 30;
+    else if (reactionMs < 550) points += 20;
+    else if (reactionMs < 800) points += 10;
+  }
+
+  // orientation: up to 30 points
+  const now = new Date();
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  if (parseInt(document.getElementById('yearAnswer').value) === now.getFullYear()) points += 15;
+  if (document.getElementById('dayAnswer').value.trim().toLowerCase() ===
+      days[now.getDay()].toLowerCase()) points += 15;
+  // city is free text, so we only check it was answered
+  if (document.getElementById('cityAnswer').value.trim() !== '') points += 0;
+
+  let level, advice;
+  if (points >= 75) {
+    level = 'Low attention level';
+    advice = 'Your results look good today. Keep your brain active with reading, sleep, and exercise.';
+  } else if (points >= 50) {
+    level = 'Medium attention level';
+    advice = 'Some results were lower than expected. Try again on another day, and talk to a doctor if memory problems continue.';
+  } else {
+    level = 'High attention level';
+    advice = 'Several results were low. We recommend visiting a doctor for a full memory check as soon as you can.';
+  }
+
+  document.getElementById('step3').classList.add('hidden');
+  document.getElementById('result').classList.remove('hidden');
+  document.getElementById('scoreText').textContent =
+    'Score: ' + points + ' / 100 - ' + level;
+  document.getElementById('adviceText').textContent = advice;
+}
+</script>
+</body>
+</html>
