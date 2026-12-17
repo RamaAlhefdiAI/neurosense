@@ -37,3 +37,7 @@ Open `app/index.html` in any browser. No installation needed.
 
 This project is for learning and early screening awareness only.
 It does not replace a doctor or a medical test.
+
+## Prototype design
+
+The Canva prototype for the project screens: [View on Canva](https://www.canva.com/design/DAHcxnhb42w/h1e_AlsdhZr042gsl5qIRQ/view?utm_content=DAHcxnhb42w&utm_campaign=designshare&utm_medium=link&utm_source=viewer)
