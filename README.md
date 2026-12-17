@@ -3,6 +3,8 @@
 **AI-Based Early Detection of Alzheimer's Disease Through Cognitive and Behavioral Indicators**
 
 My graduation project idea at King Khalid University, Computer Science.
+> ملاحظة: المشروع حالياً في مرحلة الشرح، والتنفيذ واللغات في الترم الجاي. النموذج الموجود هنا للعرض والشرح فقط.
+
 
 NeuroSense is a simple screening tool that looks at early cognitive and
 behavioral signs that may be linked to Alzheimer's disease. It is not a
