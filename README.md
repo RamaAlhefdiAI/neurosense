@@ -1,5 +1,8 @@
 # NeuroSense
 
+▶️ جرّب البرنامج مباشرة: https://ramaalhefdiAI.github.io/neurosense/
+
+
 **AI-Based Early Detection of Alzheimer's Disease Through Cognitive and Behavioral Indicators**
 
 My graduation project idea at King Khalid University, Computer Science.
