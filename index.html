@@ -3,61 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroSense | فحص معرفي مبكر</title>
+<title>NeuroSense | نموذج أولي لفكرة مشروع التخرج</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <aside class="sidebar">
   <div class="logo">NeuroSense</div>
-  <p class="tagline">فحص معرفي مبكر</p>
-  <div style="background:#fdeeda;border-radius:14px;padding:12px;margin-bottom:18px;line-height:1.8">
-    <b style="color:#e67e22">تميمة</b> مساعدتك في التمارين، تقرأ لك التعليمات بصوت عالٍ.
+  <p class="tagline">نموذج أولي — فحص معرفي مبكر</p>
+  <div class="helper-note">
+    <strong>تميمة</strong> (مخطط لها في الترم القادم): مساعدة صوتية تقرأ التعليمات بصوت واضح. غير مفعّلة في هذا العرض الأولي بعد.
   </div>
-  <nav>
-    <button class="nav active" onclick="showScreen('home', this)">عن المشروع</button>
-    <button class="nav" onclick="showScreen('memory', this)">اختبار الذاكرة</button>
-    <button class="nav" onclick="showScreen('reaction', this)">سرعة رد الفعل</button>
-    <button class="nav" onclick="showScreen('orientation', this)">أسئلة الإدراك</button>
-    <button class="nav" onclick="showScreen('result', this)">النتيجة</button>
+  <nav aria-label="أقسام العرض">
+    <button type="button" class="nav active" data-screen="home">عن المشروع</button>
+    <button type="button" class="nav" data-screen="memory">اختبار الذاكرة</button>
+    <button type="button" class="nav" data-screen="reaction">سرعة رد الفعل</button>
+    <button type="button" class="nav" data-screen="orientation">أسئلة الإدراك</button>
+    <button type="button" class="nav" data-screen="result">النتيجة</button>
   </nav>
 </aside>
 
 <main>
   <section id="home" class="screen active">
     <h1>عن المشروع</h1>
-    <p class="sub">مشروع تخرجي في علوم الحاسب بجامعة الملك خالد</p>
+    <p class="sub">تصور مبدئي ونموذج عرض أولي لمشروع تخرجي في علوم الحاسب بجامعة الملك خالد</p>
     <div class="card">
-      <p style="line-height:2">
-        NeuroSense أداة فحص أولي تنتبه للعلامات المعرفية والسلوكية المبكرة
-        اللي ممكن ترتبط بمرض الزهايمر، من خلال ثلاثة اختبارات قصيرة:
-        الذاكرة، وسرعة رد الفعل، وإدراك الزمان والمكان.
-        الهدف نلاحظ العلامات بدري عشان الشخص يراجع الطبيب في وقت مناسب.
+      <p>
+        NeuroSense فكرة أولية تعرض كيف يمكن متابعة بعض المؤشرات المعرفية والسلوكية البسيطة
+        عبر المتصفح من خلال ثلاثة تمارين قصيرة. الهدف من هذا النموذج شرح الفكرة فقط،
+        وسيتم التنفيذ الكامل وبناء نموذج التعلم الآلي في الترم القادم.
       </p>
-      <div class="tip">تنبيه: هذا فحص أولي للتعلم والتوعية فقط، ومو تشخيص طبي.</div>
+      <div class="stat-grid">
+        <div class="stat blue">
+          <strong>١. اختبار الذاكرة</strong>
+          حفظ ٥ كلمات لمدة ١٠ ثوانٍ ثم كتابة ما تتذكره.
+        </div>
+        <div class="stat green">
+          <strong>٢. سرعة رد الفعل</strong>
+          الضغط بسرعة بمجرد تحول المربع إلى الأخضر.
+        </div>
+        <div class="stat pink">
+          <strong>٣. أسئلة الإدراك</strong>
+          ثلاثة أسئلة بسيطة عن السنة واليوم والمدينة.
+        </div>
+      </div>
+      <div class="tip">تنبيه: هذا عرض أولي للتعلم والتوضيح فقط، وليس أداة تشخيص طبي ولا يغني عن مراجعة الطبيب.</div>
+      <button type="button" class="main" id="goMemoryBtn">ابدأ التجربة</button>
     </div>
   </section>
 
   <section id="memory" class="screen">
     <h1>اختبار الذاكرة</h1>
-    <p class="sub">احفظ الكلمات خلال ١٠ ثواني ثم اكتب اللي تتذكره</p>
+    <p class="sub">اضغط «ابدأ» لتظهر ٥ كلمات لمدة ١٠ ثوانٍ ثم اكتب ما تتذكره</p>
     <div class="card">
-      <div class="words" id="words">تفاحة &nbsp; نهر &nbsp; كرسي &nbsp; موسيقى &nbsp; حديقة</div>
-      <p id="timer"></p>
-      <button class="main" id="startMemory" onclick="startMemory()">ابدأ</button>
-      <div id="memoryInput" style="display:none">
-        <label>اكتب الكلمات اللي تتذكرها وبينها مسافة</label>
+      <div class="words" id="words">اضغط «ابدأ» لإظهار الكلمات لمدة ١٠ ثوانٍ</div>
+      <p class="timer-text" id="timer" aria-live="polite"></p>
+      <button type="button" class="main" id="startMemory">ابدأ</button>
+      <div id="memoryInput" class="hidden">
+        <label for="memoryAnswer">اكتب الكلمات التي تتذكرها وبينها مسافة</label>
         <input id="memoryAnswer" placeholder="مثال: تفاحة كرسي">
-        <button class="main" onclick="checkMemory()">التالي</button>
+        <button type="button" class="main" id="checkMemoryBtn">حفظ إجابة الذاكرة</button>
       </div>
+      <p class="status-msg" id="memoryStatus" aria-live="polite"></p>
     </div>
   </section>
 
   <section id="reaction" class="screen">
     <h1>سرعة رد الفعل</h1>
-    <p class="sub">انتظر المربع يصير أخضر ثم اضغطه بأسرع ما تقدر</p>
+    <p class="sub">انتظر المربع يصبح أخضر ثم اضغطه بأسرع ما تقدر</p>
     <div class="card">
-      <div id="reactionBox" onclick="clickReaction()">اضغط للبدء</div>
-      <p id="reactionResult"></p>
+      <button type="button" id="reactionBox">اضغط للبدء</button>
+      <p class="status-msg" id="reactionResult" aria-live="polite"></p>
+      <button type="button" class="secondary" id="retryReactionBtn">إعادة المحاولة</button>
     </div>
   </section>
 
@@ -65,27 +81,28 @@
     <h1>أسئلة الإدراك</h1>
     <p class="sub">أسئلة بسيطة عن الزمان والمكان</p>
     <div class="card">
-      <label>وش السنة الحالية؟</label>
-      <input id="yearAnswer" type="number" placeholder="2026">
-      <label>وش اليوم من الأسبوع؟</label>
+      <label for="yearAnswer">ما السنة الحالية؟</label>
+      <input id="yearAnswer" type="number" min="2000" max="2100" placeholder="2026">
+      <label for="dayAnswer">ما اليوم من الأسبوع؟</label>
       <input id="dayAnswer" placeholder="مثال: الأحد">
-      <label>في أي مدينة أنت الآن؟</label>
+      <label for="cityAnswer">في أي مدينة أنت الآن؟</label>
       <input id="cityAnswer" placeholder="مثال: أبها">
-      <button class="main" onclick="showResult()">شوف النتيجة</button>
+      <button type="button" class="main" id="showResultBtn">عرض النتيجة</button>
     </div>
   </section>
 
   <section id="result" class="screen">
-    <h1>النتيجة</h1>
+    <h1>نتيجة التجربة</h1>
     <div class="card">
-      <div class="result" id="resultBox" style="display:block">
-        <p>أكمل الاختبارات الثلاثة أولاً عشان تطلع نتيجتك هنا.</p>
+      <div class="result" id="resultBox">
+        <p>أكمل الاختبارات الثلاثة أولاً حتى تظهر نتيجة التجربة هنا.</p>
       </div>
-      <div class="tip">NeuroSense فحص أولي فقط ولا يغني عن مراجعة الطبيب.</div>
+      <div class="tip">NeuroSense نموذج عرض أولي فقط وليس تشخيصاً طبياً.</div>
+      <button type="button" class="secondary" id="resetAllBtn">إعادة جميع الاختبارات</button>
     </div>
   </section>
 
-  <footer>NeuroSense — مشروع تخرج | جامعة الملك خالد</footer>
+  <footer>NeuroSense — نموذج مشروع تخرج أولي | جامعة الملك خالد</footer>
 </main>
 
 <script src="js/nav.js"></script>

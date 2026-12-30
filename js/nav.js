@@ -1,7 +1,22 @@
-// التنقل بين الشاشات من الشريط الجانبي
+// Switch active screen from sidebar navigation
 function showScreen(id, btn) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.querySelectorAll('.nav').forEach(n => n.classList.remove('active'));
-  btn.classList.add('active');
+  const target = document.getElementById(id);
+  if (!target) return;
+
+  document.querySelectorAll('.screen').forEach(section => {
+    section.classList.remove('active');
+  });
+  target.classList.add('active');
+
+  document.querySelectorAll('.nav').forEach(navBtn => {
+    navBtn.classList.remove('active');
+  });
+  const activeBtn = btn || document.querySelector('.nav[data-screen="' + id + '"]');
+  if (activeBtn) {
+    activeBtn.classList.add('active');
+  }
 }
+
+document.querySelectorAll('.nav[data-screen]').forEach(btn => {
+  btn.addEventListener('click', () => showScreen(btn.dataset.screen, btn));
+});

@@ -1,46 +1,69 @@
 # NeuroSense
 
-▶️ جرّب البرنامج مباشرة: https://ramaalhefdiAI.github.io/neurosense/
+Live demo: [ramaalhefdiai.github.io/neurosense](https://ramaalhefdiai.github.io/neurosense/)
 
+**Initial concept and browser prototype** for my graduation project at King Khalid University (Computer Science): exploring early cognitive and behavioral indicators that may be associated with Alzheimer's disease.
 
-**AI-Based Early Detection of Alzheimer's Disease Through Cognitive and Behavioral Indicators**
+> **Important:** This repository is a prototype demo created to explain the project idea. Full implementation and model development come next term. It is **not** a medical device or a diagnostic tool.
 
-My graduation project idea at King Khalid University, Computer Science.
-> ملاحظة: المشروع حالياً في مرحلة الشرح، والتنفيذ واللغات في الترم الجاي. النموذج الموجود هنا للعرض والشرح فقط.
+## What's inside
 
+There are two static browser demos (no build step, no backend, no data leaves your browser):
 
-NeuroSense is a simple screening tool that looks at early cognitive and
-behavioral signs that may be linked to Alzheimer's disease. It is not a
-medical diagnosis. Its goal is to help notice possible early signs sooner,
-so the person can visit a doctor for a proper check.
+- `index.html` (+ `css/style.css`, `js/nav.js`, `js/app.js`) — **Arabic UI** served on GitHub Pages.
+- `app/index.html` — **English standalone demo** with the same three checks and matching cream/orange palette.
 
-## What the prototype does
+Both demos walk through three quick sample exercises:
 
-The first prototype in `app/index.html` runs three short checks in the browser:
+1. **Memory check** — study 5 words for 10 seconds, then type back the ones you remember.
+2. **Reaction check** — wait until the box turns green, then click as quickly as possible.
+3. **Orientation questions** — current year, day of the week, and city.
 
-1. **Memory check** - remember a short list of words, then type them back.
-2. **Reaction check** - click as fast as you can when the box turns green.
-3. **Orientation questions** - simple questions about time and place.
+After all three steps are completed, the page shows a simple demo score (0–100) with general awareness notes. Skipping steps prompts you to finish the remaining checks instead of showing a misleading 0 score.
 
-At the end it combines the three results into one clear score with a simple
-explanation: low, medium, or high attention level, and what to do next.
+## Run locally
 
-## How to run
+Open `index.html` (Arabic) or `app/index.html` (English) directly in any browser.
 
-Open `app/index.html` in any browser. No installation needed.
+## Screen mockups
 
-## Future work
+- [View on Canva](https://www.canva.com/design/DAHcxnhb42w/h1e_AlsdhZr042gsl5qIRQ/view?utm_content=DAHcxnhb42w&utm_campaign=designshare&utm_medium=link&utm_source=viewer)
 
-- Train a small machine learning model on real, approved datasets.
-- Add speech and typing pattern analysis.
-- Arabic interface and larger text for elderly users.
-- A dashboard for doctors to follow results over time.
+## Planned for next term
 
-## Note
+- Research and validate with approved datasets before writing any ML model.
+- Explore speech/typing indicators and an accessible voice guide ("Tamima" / تميمة, not implemented in this browser demo yet).
+- Larger typography and full mobile testing for older adults.
+- Optional history view for follow-up with a specialist.
 
-This project is for learning and early screening awareness only.
-It does not replace a doctor or a medical test.
+## Disclaimer
 
-## Prototype design
+This demo is for learning and project presentation only. It does not diagnose Alzheimer's disease or replace a doctor.
 
-The Canva prototype for the project screens: [View on Canva](https://www.canva.com/design/DAHcxnhb42w/h1e_AlsdhZr042gsl5qIRQ/view?utm_content=DAHcxnhb42w&utm_campaign=designshare&utm_medium=link&utm_source=viewer)
+---
+
+<div dir="rtl">
+
+## بالعربية
+
+رابط العرض المباشر: [ramaalhefdiai.github.io/neurosense](https://ramaalhefdiai.github.io/neurosense/)
+
+**NeuroSense** هو تصور مبدئي ونموذج عرض أولي لمشروع تخرجي في علوم الحاسب بجامعة الملك خالد. الفكرة تركز على مؤشرات معرفية وسلوكية بسيطة قد ترتبط بالتغيرات المبكرة للزهايمر.
+
+> **تنبيه مهم:** المشروع حالياً في مرحلة الشرح والتجربة الأولية فقط، والتنفيذ الكامل وبناء النموذج الفعلي في الترم القادم. هذه الصفحة ليست تشخيصاً طبياً ولا تغني عن الطبيب.
+
+### محتويات المستودع
+- `index.html` مع ملفات `css/style.css` و`js/nav.js` و`js/app.js` — الواجهة العربية المنشورة على GitHub Pages.
+- `app/index.html` — نسخة إنجليزية مستقلة بنفس الاختبارات الثلاثة ونفس الهوية اللونية.
+
+### ماذا يجرب النموذج؟
+1. **اختبار الذاكرة:** تظهر 5 كلمات عند الضغط على «ابدأ» لمدة 10 ثوانٍ، ثم يكتب المستخدم ما يتذكره.
+2. **سرعة رد الفعل:** انتظار تحول المربع من الأحمر إلى الأخضر ثم الضغط بسرعة.
+3. **أسئلة الإدراك:** السنة الحالية، اليوم من الأسبوع، والمدينة.
+
+لا تظهر النتيجة النهائية إلا بعد إكمال الخطوات الثلاث، حتى لا تظهر درجة مضللة بسبب ترك اختبار فارغ. كما أن ميزة القراءة الصوتية «تميمة» ما زالت فكرة مخطط لها للترم القادم وليست مفعلة بعد في هذا العرض.
+
+### طريقة التشغيل
+افتح `index.html` للنسخة العربية أو `app/index.html` للنسخة الإنجليزية مباشرة في المتصفح بدون أي تثبيت.
+
+</div>
