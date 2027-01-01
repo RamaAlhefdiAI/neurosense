@@ -36,9 +36,17 @@ function startMemory() {
     memoryInterval = null;
   }
 
+  // Shuffle the display order each try so a second attempt is not just
+  // remembering where each word sat. Checking still uses the full word set.
+  const shuffled = [...MEMORY_WORDS];
+  for (let i = shuffled.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+
   // Render words as spans (no letter-spacing break in Arabic)
   wordsBox.replaceChildren();
-  MEMORY_WORDS.forEach(word => {
+  shuffled.forEach(word => {
     const span = document.createElement('span');
     span.textContent = word;
     wordsBox.appendChild(span);
@@ -283,6 +291,9 @@ function resetAll() {
 // Wire controls without inline HTML handlers
 document.getElementById('startMemory').addEventListener('click', startMemory);
 document.getElementById('checkMemoryBtn').addEventListener('click', checkMemory);
+document.getElementById('memoryAnswer').addEventListener('keydown', event => {
+  if (event.key === 'Enter') checkMemory();
+});
 document.getElementById('reactionBox').addEventListener('click', clickReaction);
 document.getElementById('retryReactionBtn').addEventListener('click', retryReaction);
 document.getElementById('showResultBtn').addEventListener('click', showResult);
