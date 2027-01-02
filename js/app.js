@@ -83,8 +83,13 @@ function checkMemory() {
   memoryScore = MEMORY_WORDS.filter(word => typedSet.has(normalizeArabic(word))).length;
   memoryDone = true;
 
+  const missed = MEMORY_WORDS.filter(word => !typedSet.has(normalizeArabic(word)));
   const status = document.getElementById('memoryStatus');
-  status.textContent = 'تم حفظ نتيجة الذاكرة (' + memoryScore + ' من ' + MEMORY_WORDS.length + '). يمكنك الانتقال لسرعة رد الفعل.';
+  status.textContent = 'تم حفظ نتيجة الذاكرة (' + memoryScore + ' من ' +
+    MEMORY_WORDS.length + ').' +
+    (missed.length ? ' الكلمات اللي ما انكتبت: ' + missed.join('، ') + '.'
+                   : ' تذكرت كل الكلمات.') +
+    ' يمكنك الانتقال لسرعة رد الفعل.';
 }
 
 function clickReaction() {
